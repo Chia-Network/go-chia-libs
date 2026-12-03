@@ -287,6 +287,13 @@ timelord:
   # If `slow_bluebox` is True, launches `slow_bluebox_process_count` processes.
   slow_bluebox_process_count: 1
 
+  # Seconds of no finished SP/IP/EOS before the timelord resets all VDF chains.
+  # Signage points are normally ~9s, but finishing a sub-slot can take ~10 minutes
+  # when SSI is high or blocks are sparse. 0 disables this inactivity reset
+  # (VDF-client failure handling is unchanged). After each reset the timeout
+  # doubles up to 1800s; a new peak restores this configured value.
+  max_allowed_inactivity_time: 60
+
   multiprocessing_start_method: default
 
   start_rpc_server: True
@@ -330,6 +337,12 @@ full_node:
   # generator, stop and just go with what we have so far. This is a safety
   # measure to not spend too much time building the block generator.
   # block_creation_timeout: 2.0
+
+  # Minimum fee in mojos per CLVM cost for transactions selected for blocks.
+  # Transactions below it stay in the mempool, but aren't included in blocks
+  # this node creates. Defaults to 4 if unset. Set to 0 to disable. The minimum
+  # stops applying on 2027-11-03 00:00:00 UTC.
+  # minimum_block_fee_per_cost: 4
 
   # the number of threads used to read from the blockchain database
   # concurrently. There's always only 1 writer, but the number of readers is
